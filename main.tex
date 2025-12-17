@@ -1,0 +1,240 @@
+% Version 0.1 Copyright (c) 2025 Zhiyuan Fan and contributors(Zhengliang Wang, Mingrui Wang, Shuang Ouyang).
+
+%This LaTeX template is provided to assist undergraduate students of USST in preparing their theses following professional formatting and submission standards.
+
+%Permission is hereby granted, free of charge, to any person obtaining a copy of this template and associated documentation files (the "Template"), to use, copy, modify, merge, publish, and distribute the Template for academic and non-commercial purposes, subject to the following conditions:
+
+%- The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Template.
+
+%- The Template is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and noninfringement. In no event shall the authors or copyright holders be liable for any claim, damages or other liability, whether in an action of contract, tort or otherwise, arising from, out of or in connection with the Template or the use or other dealings in the Template.
+
+\documentclass[twoside, 10pt]{article}
+\usepackage{comment}
+
+% Chinese support (ctex selects engine; works with XeLaTeX/LuaLaTeX)
+\usepackage[UTF8]{ctex}
+
+% Page layout and headers
+\usepackage[left=4cm, right=4cm, top=2.5cm, bottom=2.5cm]{geometry} % 正文宽≈16.5cm，30-40字/行
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{indentfirst}
+
+% Graphics & figures
+\usepackage{graphicx}    % includegraphics
+\usepackage{caption}     % caption customization
+\usepackage{subcaption}  % subfigure envs
+\usepackage{float}       % [H] position
+
+% Tables & lists
+\usepackage{booktabs}    % professional table rules
+\usepackage{array}       % column types p/m and >{...} modifiers
+\usepackage{enumitem}    % control itemize/enumerate spacing
+\usepackage{tabularx,ragged2e,array}
+
+% Math
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+
+% Hyperlinks & cross-references (hyperref last among general packages)
+\usepackage{hyperref}
+\usepackage{cleveref}    % intelligent references (after hyperref)
+\crefname{lstlisting}{代码}{代码}
+\Crefname{lstlisting}{代码}{代码}
+\crefname{figure}{图}{图}
+\Crefname{figure}{图}{图}
+\crefname{table}{表}{表}
+\Crefname{table}{表}{表}
+
+\usepackage{titlesec}   % 正文章节标题格式控制（已实现居中“第X章”）
+\usepackage{fontspec}
+\setmainfont{Times New Roman} % 英文用 Times New Roman（匹配原文）
+\usepackage{tikz}
+
+
+
+\usepackage[backend=biber, style=gb7714-2015]{biblatex}
+\addbibresource{sample_ref.bib} % 确保 ref.bib 存在且条目正确
+
+
+\usepackage{listings}   % 用于展示代码片段
+\usepackage{xcolor}     % 用于颜色定义
+\definecolor{commentgreen}{HTML}{6A9955}
+
+
+\lstset{
+ %  language=[LaTeX]TEX,          % 设置语言为 TeX
+    basicstyle=\ttfamily\small,  % 设置基本字体
+    keywordstyle=\color{blue}\bfseries, % 关键字样式
+    stringstyle=\color{orange},  % 字符串样式
+    commentstyle=\color{gray},   % 注释样式
+    showstringspaces=false,      % 不显示字符串中的空格
+    numbers=left,                % 在左侧显示行号
+    numberstyle=\tiny\color{gray}, % 行号样式
+    frame=single,                % 添加边框
+    frameround=tttt,             % 边角圆角
+    breaklines=true,             % 自动换行
+    columns=fullflexible         % 允许宽度更灵活
+}
+
+\usepackage{etoc}
+
+
+\input{style/fonts_formats.tex}
+
+% 封面信息
+\def\logopath{logo.png}
+\def\faculty{光电信息科学与计算机工程学院}
+\def\major{光电信息科学与工程}
+\def\studentname{张三}
+\def\studentid{24000000}
+\def\advisor{李四}
+\def\advisorTitle{教授}
+\def\thesistitle {引力波探测中干涉仪的应用}
+\def\thesistitleEN{Applications of Interferometers}
+\def\thesistitleENII{in the Detection of Gravitational Waves}
+\def\gradyear{2025}
+\def\gradmonth{5}
+
+
+
+\begin{document}
+\input{style/thefrontpage.tex}
+
+\setcounter{page}{1}
+\renewcommand{\thepage}{\roman{page}}
+\section*{承诺书}
+本人郑重承诺:所呈交的毕业论文“\thesistitle”是在导师的指导下,严格按照学校和学院的有关规定由本人独立完成。文中所引用的观点和参考资料均已标注并加以注释。论文研究过程中不存在抄袭他人研究成果和伪造相关数据等行为。如若出现任何侵犯他人知识产权等问题,本人愿意承担相关法律责任。
+
+\vspace{3cm}
+\begin{flushright} % 靠右对齐环境
+    承诺人(签名):\underline{\hspace{8cm}} \\
+    \vspace{0.5em} % 签名栏与日期间距，匹配原文
+    日期: 2025 年 5 月 11 日
+\end{flushright}
+
+
+% 中英文摘要（页码罗马数字ii）
+\clearpage
+\section*{摘\quad 要} 
+
+引力波探测是 21 世纪物理突破，2015 年 LIGO 首获信号，干涉仪为核心设备。本文以 LIGO 干涉仪为对象，分析其基于迈克尔逊改进的原理、关键技术辅助作用，借 GW150914 案例验证效能，指出地面局限与 LISA 等方向，明确其核心价值。
+
+\vspace{1em}
+
+\noindent \textbf{关键词}:干涉仪;引力波
+\tocentryplain{摘\quad 要}{40em}
+
+
+
+\clearpage
+\section*{ABSTRACT}
+
+Gravitational wave detection is a 21st-century physics breakthrough. LIGO first captured signals in 2015, with interferometers as core equipment. Focusing on LIGO interferometers, this paper analyzes their Michelson-based improved principle, key technologies’ auxiliary role, verifies efficiency via GW150914, points out ground limitations and directions like LISA, and confirms their core value.
+\vspace{1em}
+
+\noindent \textbf{KEY WORDS}: Interferometers; Gravitational Wave
+\tocentryplain{ABSTRACT}{40em}
+
+
+
+%%%%%%%%%%%%%%%%%%% TOC %%%%%%%%%%%%%%%%%
+\clearpage
+% 手动添加居中的“目录”标题
+\begin{center}
+    {\fontsize{16pt}{19.2pt}\bfseries 目\hspace{0.8em}录}
+\end{center}
+\vspace{0.5cm} % 标题与目录内容间留白，按需调整
+% 生成目录内容（无默认标题，仅显示条目）
+
+\renewcommand{\contentsname}{} % 清除默认“目录”标题，避免重复
+\renewcommand{\baselinestretch}{1.3} % 关键参数：1.3表示行距为默认的1.3倍，按需修改
+\selectfont
+\tableofcontents
+
+\renewcommand{\baselinestretch}{1.0} % 关键参数：1.3表示行距为默认的1.3倍，按需修改
+\selectfont
+
+\clearpage
+\renewcommand{\thepage}{\arabic{page}}
+\setcounter{page}{1}
+
+
+%%%%%%% 以下是正文 %%%%%%%%
+\vspace*{0.5cm} % 额外添加前序内容与章节标题的间距，叠加生效
+\section{引言}
+\subsection{引力波的基本概念}
+引力波是广义相对论框架下时空曲率的周期性波动，本质是时空本身的“涟漪”。它由大质量天体（如黑洞、中子星）的剧烈运动（如合并、碰撞）激发，以光速在宇宙中传播，会使途经的物体产生极其微弱的拉伸与压缩效应——这种效应的位移尺度通常在皮米级（$10^{-12}$米），是引力波探测的核心信号来源\cite{maggiore2008gravitational}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{figures/logo.png}  % 替换为实际图片路径
+    \caption{引力波探测相关示意图（示例图）}  % 图片标题，可根据实际图片修改
+    \label{fig:intro-gw}  % 图片引用标签，后续正文可通过\ref{fig:intro-gw}引用
+\end{figure}
+
+% 1.2 引力波概念的提出
+\subsection{引力波概念的提出}
+1916年，爱因斯坦在广义相对论的后续研究中首次预言了引力波的存在：他通过场方程推导得出，加速运动的大质量物体将向外辐射引力能量，表现为时空的波动，并在《普鲁士科学院会刊》（物理数学卷）发表第一篇相关论文\cite{einstein1916gravitational}。1918年，他在同一期刊进一步探讨引力波的传播特性与能量辐射机制，明确其横波偏振特性\cite{einstein1918gravitationswellen}。此后数十年，理论物理学家（如费曼、邦迪）逐步完善引力波理论，为后续探测提供理论依据\cite{bondi1962gravitational}。
+
+% 1.3 引力波探测的历史努力与核心挑战
+\subsection{引力波探测的历史努力与核心挑战}
+引力波探测始于20世纪50年代，早期以“共振棒探测器”为核心（如约瑟夫·韦伯的铝制共振棒），试图通过棒体对引力波的共振响应捕捉信号，但受限于灵敏度（仅能探测Hz级强信号），未获可靠结果。韦伯在1969年报告疑似探测结果，但后续MIT、马里兰大学的实验均未能复现，揭示共振棒技术的固有局限\cite{weber1969evidence}。此后，激光干涉技术成为主流方向，但面临三大核心挑战：一是信号极其微弱（需测量皮米级位移，相当于原子直径的千分之一）；二是环境噪声干扰（地面振动、热噪声、激光相位噪声等）；三是天体信号的不可预测性，需长期持续观测\cite{abraham2004laser}。
+
+% 1.4 引力波探测的近期发展与诺贝尔奖成果
+\subsection{引力波探测的近期发展与诺贝尔奖成果}
+2015年9月14日，激光干涉引力波天文台（LIGO）首次探测到双黑洞合并产生的引力波信号（GW150914），该信号来自13亿光年外的双黑洞系统（质量分别为36$M_\odot$与29$M_\odot$），探测显著性超过5.1σ，证实爱因斯坦的预言。相关成果发表于2016年《Physical Review Letters》，详细阐述信号特征与源参数分析\cite{abbott2016observation}。2017年，诺贝尔物理学奖授予LIGO项目核心成员雷纳·韦斯、基普·索恩与巴里什，表彰其在干涉仪探测技术上的开创性贡献\cite{nobelprize2017physics}。此后，LIGO与Virgo合作组联合探测到双中子星合并信号（GW170817），实现引力波与电磁信号（γ射线暴、光学余晖）的协同观测，标志引力波天文学进入“多信使观测”时代\cite{abbott2017multi}。
+
+% 1.5 本文研究聚焦：干涉仪的设计、制造与关键参数控制
+\subsection{本文研究聚焦：干涉仪的设计、制造与关键参数控制}
+本文以LIGO型激光干涉仪为核心研究对象，聚焦其在引力波探测中的核心技术环节：设计层面，分析基于迈克尔逊干涉仪的改进结构（如4km长臂、功率循环系统），该结构可将激光功率提升至100kW以上以增强干涉信号\cite{aasi2013advanced}；制造层面，探讨高反射率镜面（反射率＞99.99 $\%$）的镀膜工艺与低损耗激光光路设计，LIGO采用的掺杂二氧化硅镜面通过离子束溅射技术实现极低散射损耗（＜1ppm）\cite{smith2005high}；关键参数及控制层面，研究激光波长稳定性（采用碘稳频激光，线宽＜1Hz）、臂长精度（通过伺服系统控制误差＜$10^{-12}$ 米）、环境噪声抑制（主动隔震系统可衰减$10^6$倍地面振动）等参数的调控方法，揭示干涉仪实现超高精度测量的技术逻辑\cite{dooley2004frequency, gingrich2011seismic}。
+
+% 1.6 本文章节分布
+\subsection{本文章节分布}
+本文共分为6章：第二章阐述激光干涉仪探测引力波的基本原理（含干涉条纹形成机制与信号转化逻辑）；第三章详解干涉仪的整体设计（光学系统、机械结构）与核心部件（镜面、激光源）制造工艺；第四章分析干涉仪的关键性能参数（灵敏度、噪声水平）及调控技术（反馈控制算法、噪声抑制策略）；第五章以GW150914事件为例，结合LIGO公开数据（来自LIGO Data Grid）复现信号提取过程，验证干涉仪的探测效能\cite{ligo2019datagrid}；第六章总结研究成果，并展望空间干涉仪（如LISA）的技术发展方向，LISA通过五百万千米臂长设计可突破地面噪声限制，实现0.1mHz-1Hz低频引力波探测\cite{amaro2017laser}。
+
+
+\cleardoublepage % 强制换到下一页奇数页
+\vspace*{0.5cm} % 额外添加前序内容与章节标题的间距，叠加生效
+\input{chapters/eqs.tex}
+
+\cleardoublepage % 强制换到下一页奇数页
+\vspace*{0.5cm} % 额外添加前序内容与章节标题的间距，叠加生效
+\input{chapters/figchart.tex}
+
+\cleardoublepage % 强制换到下一页奇数页
+\vspace*{0.5cm} % 额外添加前序内容与章节标题的间距，叠加生效
+\input{chapters/code.tex}
+
+\cleardoublepage % 强制换到下一页奇数页
+\vspace*{0.5cm} % 额外添加前序内容与章节标题的间距，叠加生效
+\input{chapters/reference.tex}
+
+\cleardoublepage % 强制换到下一页奇数页
+\vspace*{0.5cm} % 额外添加前序内容与章节标题的间距，叠加生效
+\input{chapters/quick.tex}
+
+\cleardoublepage % 强制换到下一页奇数页
+\vspace*{0.5cm} % 额外添加前序内容与章节标题的间距，叠加生效
+\section{test chapter}
+\input{hello.tex}
+
+
+
+\cleardoublepage % 强制换到下一页奇数页
+%\printbibliography[title=参考文献]
+%\tocentrydots{参考文献}{1em}{\thepage}{32.2em}
+
+\addcontentsline{toc}{section}{参考文献}
+\printbibliography[title=参考文献]
+
+\cleardoublepage % 强制换到下一页奇数页
+%\section*{致\quad 谢}
+%\tocentrydots{致\quad 谢}{1em}{\thepage}{32.2em}
+\addcontentsline{toc}{section}{致\quad 谢}
+\section*{致\quad 谢}
+%\printbibliography[title=致\quad 谢]
+(中文占位符)
+
+\end{document}

@@ -1,0 +1,201 @@
+\section{\LaTeX 数学公式排版简要说明}
+\subsection{数学排版的通用指南}
+本小结旨在提供一份使用 \LaTeX{} 排版数学公式的实用指南。内容涵盖变量、向量、矩阵、方程组、多行公式以及微积分和统计学的常见表达式。
+
+所有数学公式都需要在文档导言区（即 \texttt{\textbackslash begin\{document\}} 之前）引入必要的宏包。\textbf{\texttt{amsmath}} 宏包对高级数学环境是必不可少的。
+
+\subsection{基本规则和环境}
+
+\begin{itemize}
+    \item \textbf{行内公式：} 使用 \texttt{\$...\$} 或 \texttt{\textbackslash(...\textbackslash)} 在文本中插入公式。
+    \item \textbf{行间公式（有编号）：} 使用 \texttt{\textbackslash begin\{equation\}...\textbackslash end\{equation\}} 来生成一个带有编号的独立公式。
+    \item \textbf{行间公式（无编号）：} 使用 \texttt{\textbackslash[...\textbackslash]} 或 \texttt{\textbackslash begin\{equation*\}...\textbackslash end\{equation*\}}。
+    \item \textbf{上下标：} 使用 \texttt{\textasciicircum\{\dots\}} (上标) 和 \texttt{\_\{\dots\}} (下标)。
+    \item \textbf{分数：} 使用 \texttt{\textbackslash frac\{分子\}\{分母\}}。
+\end{itemize}
+
+\subsection{导言区示例代码}
+
+以下是此文档使用的导言区代码：
+
+\begin{lstlisting}
+\documentclass{ctexart}
+\usepackage{amsmath} 
+\usepackage{amssymb}
+\usepackage{listings}
+% ... (listings 配置)
+\begin{document}
+% ...
+\end{document}
+\end{lstlisting}
+
+\clearpage
+\subsection{变量、常量、向量和标量}
+
+\LaTeX{} 在数学模式下默认将变量和标量显示为斜体。对于向量，通常使用粗体或箭头符号。
+
+\begin{itemize}
+    \item \textbf{标量/变量：} $x, c$ (默认斜体)
+    \item \textbf{向量（粗体）：} \texttt{\textbackslash mathbf\{v\}} 或 \texttt{\textbackslash boldsymbol\{v\}}
+    \item \textbf{向量（箭头）：} \texttt{\textbackslash vec\{v\}}
+    \item \textbf{特殊常量：} \texttt{\textbackslash pi} ->($\pi$)，\texttt{\textbackslash exp()} ->($e^x$)
+\end{itemize}
+
+示例：向量和标量的表示
+
+以下方程表示向量 $\mathbf{r}$，它由标量分量 $(x, y, z)$ 定义。
+
+\begin{lstlisting}
+\begin{equation}
+    \mathbf{r} = x\mathbf{i} + y\mathbf{j} + z\mathbf{k}
+\end{equation}
+\end{lstlisting}
+
+编译结果：
+
+\begin{equation}
+\mathbf{r} = x\mathbf{i} + y\mathbf{j} + z\mathbf{k}
+\end{equation}
+
+
+\subsection{线性代数：矩阵和向量}
+
+\texttt{amsmath} 宏包提供了多种矩阵环境，用于在 \texttt{equation} 环境中排版矩阵。
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{结构} & \textbf{\texttt{amsmath} 环境} & \textbf{分隔符} \\
+\hline
+矩阵（圆括号） & \texttt{\textbackslash begin\{pmatrix\}} & $($ 和 $)$ \\
+\hline
+矩阵（方括号） & \texttt{\textbackslash begin\{bmatrix\}} & $[$ 和 $]$ \\
+\hline
+行列式 & \texttt{\textbackslash begin\{vmatrix\}} & $\left| \right|$ \\
+\hline
+范数 & \texttt{\textbackslash begin\{Vmatrix\}} & $\left\| \right\|$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent\textbf{关键命令：} 使用 \texttt{\&} 分隔同一行的元素，使用 \texttt{\textbackslash\textbackslash} 结束一行。
+
+\noindent\textbf{示例：矩阵乘法}
+此方程展示了矩阵 $A$ 与向量 $\mathbf{x}$ 的乘积。
+
+\begin{lstlisting}
+\begin{equation}
+    \mathbf{y} = A\mathbf{x} = 
+    \begin{pmatrix}
+        a_{11} & a_{12} \\ 
+        a_{21} & a_{22}
+    \end{pmatrix}
+    \begin{pmatrix}
+        x_1 \\ 
+        x_2
+    \end{pmatrix}
+\end{equation}
+\end{lstlisting}
+
+编译结果：
+
+\begin{equation}
+\mathbf{y} = A\mathbf{x} = 
+\begin{pmatrix}
+a_{11} & a_{12} \\ 
+a_{21} & a_{22}
+\end{pmatrix}
+\begin{pmatrix}
+x_1 \\ 
+x_2
+\end{pmatrix}
+\end{equation}
+
+
+
+
+\subsection{方程、多行方程、拆分与对齐}
+
+
+对于复杂的或超长的方程，我们需要使用允许拆分和对齐的环境。
+
+\begin{itemize}
+    \item \textbf{\texttt{equation}}：用于单行编号公式。
+    \item \textbf{\texttt{split}}：用于包裹在 \texttt{equation} 内部，将一个公式拆分到多行，并在指定符号（通常是 \texttt{=} 或 \texttt{\&}）处对齐。只分配一个编号（位于垂直居中位置）。
+    \item \textbf{\texttt{align}}：用于展示一系列方程，每行都带有一个编号，并可在指定符号处对齐。（如果要求每行都编号，则应使用 \texttt{align}；如果要求只有一个编号，则应使用 \texttt{split}。）
+\end{itemize}
+
+\noindent\textbf{示例：拆分一个公式（使用 \texttt{split}）}
+
+使用 \texttt{\textbackslash begin\{split\}...\textbackslash end\{split\}} 嵌套在 \texttt{equation} 内部。使用 \texttt{\&} 指定对齐点，使用 \texttt{\textbackslash\textbackslash} 换行。
+
+% 代码块单独成段，前后加空行
+\begin{lstlisting}
+\begin{equation}
+    \begin{split}
+        f(x) &= (x+y)^2 + \frac{1}{x} - \exp(x) \\
+              &= x^2 + 2xy + y^2 + x^{-1} - e^x
+    \end{split}
+\end{equation}
+\end{lstlisting}
+
+编译结果：
+\begin{equation}
+\begin{split}
+f(x) &= (x+y)^2 + \frac{1}{x} - \exp(x) \\
+&= x^2 + 2xy + y^2 + x^{-1} - e^x
+\end{split}
+\end{equation}
+
+
+\subsection{微分和积分}
+微积分中的符号需要使用特定的命令来保证其专业外观。
+\begin{itemize}
+    \item \textbf{积分：} \verb|\int|（定积分使用 \verb|\int_{a}^{b}|）
+    \item \textbf{二重积分：} \verb|\iint|
+    \item \textbf{偏微分：} \verb|\frac{\partial f}{\partial x}|（使用 \verb|\partial|）
+    \item \textbf{微分符号：} 使用 \verb|\mathrm{d}| 来排版微分符号 \verb|dx| 中的 d，即 \verb|\mathrm{d}x|。
+\end{itemize}
+
+\noindent\textbf{示例：微积分基本定理}
+
+此方程展示了定积分和全微分的表示法。
+
+\begin{lstlisting}
+\begin{equation}
+    \frac{\mathrm{d}}{\mathrm{d}x} \left( \int_{a}^{x} f(t) \mathrm{d}t \right) = f(x)
+\end{equation}
+\end{lstlisting}
+
+编译结果：
+
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}x} \left( \int_{a}^{x} f(t) \mathrm{d}t \right) = f(x)
+\end{equation}
+
+\subsection{统计学}
+
+统计学中包含求和、乘积、均值和概率分布等常见符号。
+
+\begin{itemize}
+    \item \textbf{求和：} \texttt{\textbackslash sum}（带上下限：\texttt{\textbackslash sum\_\{i=1\}\^ \quad \{n\}}）
+    \item \textbf{乘积：} \texttt{\textbackslash prod}（带上下限：\texttt{\textbackslash prod\_\{i=1\}\^ \quad \{n\}}）
+    \item \textbf{均值：} \texttt{\textbackslash bar\{x\}}（在变量上方加横线）
+    \item \textbf{正态分布：} 通常使用花体字母 $\mathcal{N}$，即 \texttt{\textbackslash mathcal\{N\}}
+\end{itemize}
+
+\noindent\textbf{示例：样本均值}
+
+样本均值 $\bar{x}$ 的方程展示了求和符号和分数的组合使用。
+
+\begin{lstlisting}
+\begin{equation}
+    \bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+\end{equation}
+\end{lstlisting}
+
+编译结果：
+
+\begin{equation}
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+\end{equation}

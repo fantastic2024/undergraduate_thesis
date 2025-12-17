@@ -1,0 +1,58 @@
+\def\logopath{logo.png}
+
+
+\newgeometry{left=2cm, right=2cm, top=2.5cm, bottom=2.5cm}
+\begin{titlepage}
+\noindent % 取消默认首行缩进，作为左对齐基准
+    \vspace{0.4cm} % logo上方留白（可调）
+    \begin{tikzpicture}[remember picture, baseline]
+        % xshift=-1cm：左移1cm（因left=1.5cm，可尝试-1.2cm，避免超出页面）
+        \node[anchor=base west, xshift=-1cm] {
+            % logo大小：width=9cm、height=5.6cm（保持原设置，keepaspectratio避免拉伸）
+            \includegraphics[width=9cm, height=5.6cm, keepaspectratio]{figures/logo.png}
+        };
+    \end{tikzpicture}
+    \vspace{2.2cm} % 第1行与第2行之间留白（可调）
+
+
+
+    % Title and year
+    \begin{center}
+        \linespread{0.8}\selectfont
+        {\fontsize{32pt}{38.4pt} \bfseries \kaishu 本科毕业论文（设计）} \\
+        \vspace{0.3cm}
+        {\fontsize{12pt}{14.4pt}\bfseries FINAL PROJECT/THESIS OF UNDERGRADUATE} \\
+        \vspace{0.3cm}
+        {\fontsize{14pt}{14.4pt} (\gradyear \kaishu 届)}
+    \end{center}
+    \vspace{2.0cm}
+
+    % Thesis titles
+    \begin{center}
+        {\fontsize{22pt}{26.4pt}\bfseries \thesistitle}
+    \end{center}
+    \vspace{0.1cm}
+    \begin{center}
+        {\fontsize{16pt}{19.2pt}\bfseries \thesistitleEN} \\
+        {\fontsize{16pt}{19.2pt}\bfseries \thesistitleENII}
+    \end{center}
+    \vfill
+
+    % Author info table
+    \begin{center}
+    \renewcommand{\arraystretch}{1.8}
+    \setlength{\tabcolsep}{0pt}
+    {\kaishu\fontsize{12pt}{14.4pt}\selectfont
+    \begin{tabular}{p{4.5cm} p{11cm}}
+        学\qquad 院： & \underline{\makebox[9cm][c]{\faculty}} \\
+        专\qquad 业： & \underline{\makebox[9cm][c]{\major}} \\
+        学生姓名： & \underline{\makebox[9cm][c]{\studentname}} \\
+        学\qquad 号： & \underline{\makebox[9cm][c]{\studentid}} \\
+        指导教师： & \underline{\makebox[9cm][c]{\advisor\quad \advisorTitle}} \\
+        完成日期： & \underline{\makebox[9cm][c]{\gradyear\ 年\ \gradmonth\ 月}} \\
+    \end{tabular}
+    }
+    \end{center}
+    \vspace*{1.2cm}
+\end{titlepage}
+\restoregeometry

@@ -1,0 +1,117 @@
+
+% 一级标题（如“第1章 引言”）
+\titleformat{\section}
+  {\centering\bfseries\fontsize{18pt}{20.8pt}\selectfont}
+  {第\thesection 章}
+  {1em}
+  {}
+  [% 核心新增：通过aftercode直接定义下部留白，优先级更高
+   \vspace{0.8cm} % 下部留白（替代\titlespacing的段后距，数值可调，如1cm）
+  ]
+
+\titlespacing*{\section}
+  {0pt}                % 左间距：0pt（默认，不调整）
+  {0.3cm}              % 上部留白：1.5cm（章节标题上方空白，增大数值如2cm则留白更多）
+  {0pt}              % 下部留白：0.8cm（章节标题下方空白，增大数值如1cm则留白更多）
+  
+  
+%\titlespacing*{\section}{0pt}{3em}{1em}
+
+% 二级标题（如“1.1 太赫兹简介”）
+\titleformat{\subsection}
+  {\bfseries\fontsize{12pt}{14.4pt}\selectfont}
+  {\thesubsection}
+  {0.5em}
+  {}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.8em}
+% 三级标题（如“1.3.1 超表面的基本设计原则”）
+\titleformat{\subsubsection}
+  {\bfseries\fontsize{10.5pt}{12.6pt}\selectfont}
+  {\thesubsubsection}
+  {0.5em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{1em}{0.6em}
+
+% 4. 中文摘要标题格式（匹配原文：居中、小四加粗）
+\renewcommand{\abstractname}{\centering\bfseries\fontsize{10pt}{14.4pt}\selectfont 摘 要}
+
+% 5. 图表标题格式（匹配原文：小四字号）
+
+
+% 6. 全局正文格式（确保原文小四、1.2倍行距，30-35行/页）
+\AtBeginDocument{
+  \fontsize{11pt}{14.6pt}\selectfont % 中文正文：小四（10.5pt）、1.2倍行距（12.6pt）
+  \renewcommand{\baselinestretch}{1.2}
+}
+
+% 7. 段落细节（匹配原文首行缩进2字符）
+\usepackage{indentfirst}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\baselineskip}{12.6pt}
+
+\usepackage{tocloft}
+\renewcommand{\cftsecnumwidth}{4em} % 预留4em宽度给“第X章”（默认过窄，会导致文字重叠）
+\renewcommand{\cftsecpresnum}{第}% 2. 编号前添加“第”字
+\renewcommand{\cftsecaftersnum}{章}% 3. 编号后添加“章”字
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}} % Enable dot leaders for sections
+\renewcommand{\cftsecfont}{\bfseries\fontsize{12pt}{14.4pt}\selectfont} % 4. 可选：统一目录中section条目的字体（与正文章节标题风格匹配）
+% 关键：声明section对应“章”，确保目录识别层级（若此前未明确，需添加）
+\renewcommand{\thesection}{\arabic{section}} % 章节编号为阿拉伯数字（1,2,3...）
+
+
+%\renewcommand{\cftsecnumwidth}{4em}
+%\renewcommand{\cftsecpresnum}{第}
+%\renewcommand{\cftsecaftersnum}{节}
+%\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+%\renewcommand{\cftsecfont}{\bfseries\fontsize{12pt}{14.4pt}\selectfont}
+%\renewcommand{\thesection}{\arabic{section}}
+
+
+
+% Manual TOC entry with dots and page number
+\newcommand{\tocentrydots}[4]{%
+  % #1: Section name
+  % #2: Dot spacing (e.g., 1em)
+  % #3: Page number (e.g., \thepage)
+  % #4: Total line width (e.g., 40em)
+  \addtocontents{toc}{%
+    \protect\contentsline{section}{%
+      \makebox[#4][l]{%
+        #1%
+        \protect\normalfont\leaders\hbox to #2{\hss.\hss}\hfill
+        \makebox[3em][r]{#3}%
+      }%
+    }{}{}%
+  }%
+}
+
+
+\newcommand{\tocentryplain}[2]{%
+  % #1: Section name
+  % #2: Total line width (e.g., 40em)
+  \addtocontents{toc}{%
+    \protect\contentsline{section}{%
+      \makebox[#2][l]{#1}%
+    }{}{}%
+  }%
+}
+
+
+% 可选：调节目录条目缩进（避免文字拥挤，按需修改）
+%\cftsetindents{section}{1.5em}{2em}  % section条目：左缩进1.5em，编号与文字间距2em
+%\cftsetindents{subsection}{3em}{2.5em} % subsection条目：左缩进3em，编号与文字间距2.5em
+
+
+
+
+%\bibliographystyle{unsrt} % 关键：按文献在正文中的引用顺序排序，而非字母顺序
+\usepackage{fancyhdr} % 页眉页脚控制包
+\pagestyle{fancy} % 启用自定义页眉页脚样式
+\fancyhf{} % 清空默认页眉页脚内容
+
+% 页眉格式：居中显示论文标题“宽带太赫兹衍射器件的应用”，小四、加粗（匹配原文字体风格）
+\chead{\fontsize{10.5pt}{12.6pt}\selectfont \thesistitle}
+
+% 页脚格式：保持原页码（居中，与原文一致）
+\cfoot{\thepage}

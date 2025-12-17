@@ -1,0 +1,65 @@
+\section{文献引用与管理 (Citations \& Bibliography)}
+本模板采用 \textbf{\texttt{biblatex}} 宏包配合 \textbf{\texttt{biber}} 后端进行参考文献处理，并使用符合中国国家标准 \textbf{GB/T 7714 《信息与文献 参考文献著录规则》} 的 \textbf{\texttt{gb7714 2015}} 样式 \cite{GB_T_7714_2015}。
+
+\subsection{\texttt{references.bib} 文件准备}
+\texttt{references.bib} 是一个纯文本数据库文件，用于存储论文中所有引用的文献的元数据 \cite{GB_T_7714_2015}。它遵循 BibTeX/BibLaTeX 格式，实现了文献内容与文档结构的解耦。
+
+\subsubsection{记录格式与字段信息}
+请参考本模板的reference.bib文件中的参考文献记录格式样板。文件中的每条记录由\textbf{文献类型（Entry Type）}、\textbf{引用键（Citation Key）}和\textbf{字段列表（Fields）}构成。
+
+\begin{itemize}
+    \item \textbf{通用结构：} \verb|@文献类型{引用键, 字段 = {信息}}|。
+    \item \textbf{引用键：} 需唯一，用于在正文中引用该文献，例如 \verb|maggiore2008gravitational|。
+    \item \textbf{常见字段：}
+    \begin{itemize}
+        \item \verb|author|：作者，多位作者之间用 \verb|and| 连接。
+        \item \verb|title|：文献标题。
+        \item \verb|journaltitle|：期刊/杂志名称 (针对 \verb|@article| 类型)。
+        \item \verb|publisher|：出版社 (针对 \verb|@book| 类型)。
+        \item \verb|date|：出版年份。
+        \item \verb|pages|：页码范围，推荐使用双连字符 \verb|--| (例如 \verb|101--105|) 表示范围。
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{记录文件的获取}
+推荐通过以下方式获取标准格式的 \verb|.bib| 记录：
+\begin{itemize}
+    \item \textbf{学术数据库：} 大多数学术平台（如 Google 学术、Web of Science）都提供“导出引用”功能，可直接下载 BibTeX 格式的记录。
+    \item \textbf{文献管理软件：} 使用 Zotero 或 Mendeley 等工具管理文献库，并可导出为 \verb|.bib| 文件。
+\end{itemize}
+
+\subsection{引用命令的使用}
+在 LaTeX 正文中使用 \verb|\cite{key}| 命令来引用 \texttt{references.bib} 中的文献。
+
+\begin{table}[h]
+\centering
+\caption{常用引用命令}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\RaggedRight\arraybackslash}p{2.5cm}|>{\RaggedRight\arraybackslash}X|}
+\hline
+\textbf{命令} & \textbf{用途} & \textbf{示例} \\
+\hline
+\verb|\cite{key}| & 生成顺序编码制下的引用编号。 & 研究表明\cite{maggiore2008gravitational} \\
+\hline
+\verb|\textcite{key}| & 在引用处包含作者姓名。 & \textcite{maggiore2008gravitational} \\
+\hline
+\verb|\parencite{key}| & 生成括号引文。 & 该方法已被广泛研究 \parencite{maggiore2008gravitational} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{生成参考文献列表}
+
+\subsubsection{列表生成}
+在文档的 \verb|\end{document}| 之前，使用以下命令生成参考文献列表并将其添加到目录中：
+\begin{lstlisting}[language=TeX]
+\addcontentsline{toc}{section}{参考文献} % 将“参考文献”标题加入目录
+\printbibliography[title=参考文献]       % 打印参考文献列表
+\end{lstlisting}
+
+\subsubsection{列表格式规范与来源}
+本模板使用 \textbf{\texttt{gb7714-2015}} 样式，该样式：
+\begin{itemize}
+    \item \textbf{标准依据：} 严格遵循中国国家标准 \textbf{GB/T 7714 《信息与文献 参考文献著录规则》} \cite{GB_T_7714_2015}。
+    \item \textbf{编码方式：} 采用\textbf{顺序编码制}（即按文中首次引用顺序编号）。
+    \item \textbf{格式特点：} 对不同文献类型（如期刊、专著）有明确的格式要求，确保所有引文信息以标准化格式呈现，例如期刊文献格式为：\textbf{作者. 题名[J]. 期刊名, 年, 卷(期): 起止页码。}
+\end{itemize}

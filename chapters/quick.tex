@@ -1,0 +1,257 @@
+\section{快速入门简明教程}
+\subsection{压缩包内文件}
+本模板使用分文件管理形式进行文档编辑和维护，其中主要文件包括：
+正文文件：主文件，分章节文件夹chapters下的各章节文件；
+格式文件以及封面文件：\verb|style/fonts_formats.tex，style/thefrontpage.tex|
+参考文献文件：sample_ref.bib
+图片文件：logo.png, fig1.png, fig2.png
+其中，正文文件和参考文献文件可编辑，图片文件可按需上传或更新。而格式版面控制用的相关文件非必要不修改。
+
+执行编译后，会出现多个中间文件（如 .aux、.bbl、.bcf、.run.xml 等），和一个pdf文件。其中的pdf文件可在VS CODE中点开预览。
+
+
+\subsection{编译编辑环境搭建}
+\subsubsection{本地环境搭建}
+
+%2. 配置中文编译环境XeLaTeX。在搜索栏输入，然后点击， 在.json中
+\noindent 1. 在 macOS (或者Windows) 上推荐安装 VS CODE。安装并启动 VS Code，随后在扩展中安装 LaTeX Workshop插件。
+
+\noindent 2. 在 VS Code 中配置构建工具与 recipe：打开 Settings (JSON)，添加或调整如下关键配置以启用 XeLaTeX + biber 的构建序列（示例）：
+\begin{lstlisting}[language=json]
+"latex-workshop.latex.tools": [
+  {"name":"xelatex","command":"xelatex","args":["-interaction=nonstopmode","-synctex=1","%DOC%"]},
+  {"name":"biber","command":"biber","args":["%DOCFILE%"]},
+  {"name":"latexmk","command":"latexmk","args":["-pdf","-xelatex","-use-biber","%DOC%"]}
+],
+"latex-workshop.latex.recipes": [
+  {"name":"xelatex -> biber -> xelatex*2","tools":["xelatex","biber","xelatex","xelatex"]},
+  {"name":"latexmk","tools":["latexmk"]}
+],
+"latex-workshop.latex.recipe.default":"latexmk",
+"latex-workshop.latex.autoBuild.run":"onSave",
+"latex-workshop.latex.clean.fileTypes":[".aux",".bbl",".bcf",".blg",".run.xml"]
+\end{lstlisting}
+
+
+
+\begin{comment}
+  \noindent 3. 中文支持与字体：在导言区使用 `fontspec` 与 `xeCJK` 并设置系统中文字体，例如：
+\begin{lstlisting}[language=TeX]
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont{TeX Gyre Termes}      % 英文字体（示例）
+\setCJKmainfont{Songti SC}         % 中文字体，按系统字体调整
+\end{lstlisting}
+\end{comment}
+
+\noindent 3. 常用编译方法（终端示例，用于调试或最终生成）：
+\begin{lstlisting}[language=bash]
+xelatex main.tex
+biber main
+xelatex main.tex
+xelatex main.tex
+# 或使用 latexmk 自动化：
+latexmk -pdf -xelatex -use-biber main.tex
+\end{lstlisting}
+
+\noindent 4. 测试与排查要点：
+\begin{itemize}
+  \item 若参考文献或交叉引用不更新，确认 recipe 中包含 biber 或使用 latexmk 自动处理；手动执行上面四步通常可解决。
+  \item 出现中文乱码时，检查是否加载 `xeCJK`/`fontspec` 并正确设置 CJK 字体。
+  \item 若输出异常或不同步，可删除中间文件（如 `.aux`、`.bbl`、`.bcf`、`.run.xml`）或运行 `latexmk -C` 后重建。
+  \item 在 VS Code 中推荐启用 `onSave` 自动构建用于快速预览，遇复杂更新问题时切换到手动或 `latexmk` 全量构建。
+\end{itemize}
+
+
+\subsubsection{Overleaf使用指南}
+Overleaf为一款基于云端的LaTeX编辑器，用户可以通过浏览器访问，方便进行文档的在线编辑与协作。使用Overleaf的步骤如下：
+
+\noindent 1. 注册并登录Overleaf账号。
+
+\noindent 2. 创建新项目，选择合适的模板（如“空白项目”或“论文模板”）。
+
+\noindent 3. 在编辑器中上传所需的图片、参考文献等文件。
+
+\noindent 4. 直接在编辑器中编写LaTeX代码，实时预览效果。（需要选择XeLaTeX作为编译器。）
+
+\noindent 5. 完成后可导出PDF文件或分享项目链接。
+
+\subsection{填写关键信息}
+如\cref{lst:paperinfo}中所示，按字段填入封面信息。
+\begin{lstlisting}[language=TeX, caption=LaTeX代码示例, label=lst:paperinfo]
+% 封面信息
+\def\logopath{logo.png}
+\def\faculty{光电信息科学与计算机工程学院}
+\def\major{光电信息科学与工程}
+\def\studentname{张三}
+\def\studentid{24000000}
+\def\advisor{李四}
+\def\advisorTitle{教授}
+\def\thesistitle {引力波探测中干涉仪的应用}
+\def\thesistitleEN{Applications of Interferometers}
+\def\thesistitleENII{in the Detection of Gravitational Waves}
+\def\gradyear{2025}
+\def\gradmonth{5}
+\end{lstlisting}
+
+在承诺书中\cref{lst:commitment}，需要更新承诺书签署时间。
+\begin{lstlisting}[language=TeX, caption=LaTeX代码示例, label=lst:commitment]
+\setcounter{page}{1}
+\renewcommand{\thepage}{\roman{page}}
+\section*{承诺书}
+本人郑重承诺:所呈交的毕业论文“\thesistitle”是在导师的指导下,严格按照学校和学院的有关规定由本人独立完成。文中所引用的观点和参考资料均已标注并加以注释。论文研究过程中不存在抄袭他人研究成果和伪造相关数据等行为。如若出现任何侵犯他人知识产权等问题,本人愿意承担相关法律责任。
+\vspace{3cm}
+\begin{flushright} % 靠右对齐环境
+    承诺人(签名):\underline{\hspace{8cm}} \\
+    \vspace{0.5em} % 签名栏与日期间距，匹配原文
+    日期: 2025 年 5 月 11 日
+\end{flushright}
+\end{lstlisting}
+
+
+\subsection{撰写摘要}
+如下面\cref{lst:abstract}中所示，在相应位置填入中英文摘要后，还需要在关键词和KEY WORDS后面添加重要的关键词。
+\begin{lstlisting} [language=TeX, caption=LaTeX代码示例, label=lst:abstract]
+% 3. 中英文摘要（页码罗马数字ii）
+\clearpage
+\section*{摘\quad 要} 
+
+引力波探测是 21 世纪物理突破，2015 年 LIGO 首获信号，干涉仪为核心设备。本文以 LIGO 干涉仪为对象，分析其基于迈克尔逊改进的原理、关键技术辅助作用，借 GW150914 案例验证效能，指出地面局限与 LISA 等方向，明确其核心价值。
+\vspace{1em}
+
+\noindent \textbf{关键词}:干涉仪;引力波
+\tocentryplain{摘\quad 要}{40em}
+
+
+
+\clearpage
+\section*{ABSTRACT}
+
+Gravitational wave detection is a 21st-century physics breakthrough. LIGO first captured signals in 2015, with interferometers as core equipment. Focusing on LIGO interferometers, this paper analyzes their Michelson-based improved principle, key technologies’ auxiliary role, verifies efficiency via GW150914, points out ground limitations and directions like LISA, and confirms their core value.
+\vspace{1em}
+
+\noindent \textbf{KEY WORDS}: Interferometers; Gravitational Wave
+\tocentryplain{ABSTRACT}{40em}
+\end{lstlisting}
+
+\subsection{快速撰写章节}
+\noindent 1. 在同一目录下新建文件 hello.tex（如果是正式的论文撰写，建议放在 chapters/ 目录下，便于管理）。
+
+    - 在 VS Code 中：右键项目文件夹 → New File → 输入 \verb|hello.tex|。  
+
+    - 文件开头写明用途（便于后续维护），例如：\verb|% hello.tex — 测试章节|。
+
+\noindent 2. 编辑并测试该文件。  
+
+    - 在 hello.tex 中添加两个小节作为测试：
+\begin{lstlisting}
+\subsection{测试小节一}
+Hello!
+
+\subsection{测试小节二}
+This is my first chapter.\cite{test_bib}。
+\end{lstlisting}
+
+    - 保存文件后，在主文件（例如 main.tex）中通过 \verb|\input{chapters/hello.tex}| 或 \verb|\include{chapters/hello}| 引入（放在合适的章节位置）。  
+    
+    - 编译并预览：推荐使用编辑器内的构建（如 Ctrl+S 触发或 Ctrl+Alt+B），或终端运行：
+\begin{lstlisting}
+xelatex main.tex
+biber main   # 如果使用 biblatex+biber
+xelatex main.tex
+xelatex main.tex
+\end{lstlisting}
+
+    - 验证：确认 PDF 中出现新小节标题、段落内容和引用编号；若未出现，继续下一步排查。
+
+\noindent 3. 正式写作与调试建议（便于长期维护）  
+
+    - 文件命名规范：章节文件使用小写英文或数字前缀（如 01_introduction.tex）便于排序。  
+
+    - 模块化写作：每个章节独立调试，确认无编译错误后再合并到主文件。  
+
+    - 标注与交叉引用：写公式/图表/表格时添加 \verb|\label{...}|，正文用 \verb|\ref{...}| 或 \verb|\cref{...}| 引用，保持键名唯一且有意义。  
+    
+    - 参考文献：将 Bib 条目加入 .bib 文件，引用后用 biber 生成（见编译步骤）。  
+    
+    - 快速排查：
+      - 若新章节未出现在目录，确保主文件调用了 \verb|\tableofcontents| 并做完整编译（多轮 xelatex/biber）。  
+      - 若引用或目录不同步，删除临时文件（.aux/.bbl/.bcf/.run.xml）或运行 \verb|latexmk -C| 后重建。  
+      - 若中文显示异常，确认主文件使用 XeLaTeX 并加载了 \verb|fontspec| 和 \verb|xeCJK| 并设置中文字体。  
+
+
+\subsection{文献管理与引用}
+\noindent 1) 将 BibTeX 条目放入你的 .bib 文件（例如 \verb|sample_ref.bib|）：
+\begin{lstlisting}
+@article{test_bib,
+  author       = {张三 and 李四},
+  title        = {示例论文标题},
+  journaltitle = {示例期刊},
+  date         = {2025},
+  pages        = {1--10}
+}
+\end{lstlisting}
+
+\noindent 2) 导言区确认加载 biblatex 并添加资源：
+\begin{lstlisting}
+\usepackage[backend=biber,style=gb7714-2015]{biblatex}
+\addbibresource{sample_ref.bib}
+\end{lstlisting}
+
+\noindent 3) 在正文中插入引用示例：
+\begin{lstlisting}
+该方法已被证明有效 \cite{test_bib}.
+\end{lstlisting}
+
+\noindent 4) 在文末打印参考文献：
+\begin{lstlisting}
+\printbibliography[title=参考文献]
+\end{lstlisting}
+
+\noindent 5) 手动编译以确保引用生成（见上“手动完整流程”或使用 latexmk 自动化）。
+
+\subsection{排查要点（常见问题与处理）}
+\begin{itemize}
+  \item 参考文献或交叉引用未更新：确认 recipe 中包含 biber，或手动运行 xelatex→biber→xelatex×2；或使用 latexmk。
+  \item 中文乱码：检查是否加载了 fontspec 与 xeCJK，并正确设置系统中文字体。
+  \item 输出不同步或异常：删除中间文件（.aux, .bbl, .bcf, .run.xml 等）或运行 \texttt{latexmk -C} 清理后重建。
+  \item 编辑器预览失效：检查 LaTeX Workshop 的默认 recipe、工具路径（xelatex、biber 是否在 PATH）。
+\end{itemize}
+
+\subsection{分文件管理和终稿调试编译}
+本模板建议使用分文件管理策略进行章节的撰写和维护。具体而言，可以将每个章节单独放在一个.tex文件中，并在主文件中通过\input命令引入。这样可以提高文档的可维护性和可读性。同时，建议在本地环境中进行充分的独立的调试和编译，确保每个章节的内容和格式符合要求，避免在最终汇总提交时出现问题而无从下手进行订正。
+
+分文件进行章节撰写时候，可以根据需要临时添加必要的package使用，例如在某个章节中需要使用特定的图形或表格功能，可以在该章节的开头引入相应的package。这样可以快速通过实时测试反馈获得最优排版效果。在完成所有章节的撰写后，先将package使用申明汇总移入主文件头部，再通过选择性注释将各个章节文件整合到主文件中逐一进行最终编译和调试，观察输出效果并进行调整。
+
+\subsection{编译输出pdf}
+类似环境搭建中的操作，启动编译输出pdf文件的方式有三种。
+
+\noindent\textbf{1. 保存触发（Ctrl+S — 自动构建/实时预览）}
+
+    使用方法：在编辑器（如 VS Code + LaTeX Workshop）中启用“onSave”或实时预览，保存文件后由后台构建器（如 latexmk）自动运行一次完整/增量编译。
+
+    适用场景：编辑内容、调整版式、快速预览。
+
+\noindent\textbf{2. 编辑器快捷构建（Ctrl+Alt+B 等“构建”命令）}
+
+    使用方法：在编辑器中按快捷键调用预设的构建任务/recipe（一般由 LaTeX Workshop 的 “Build LaTeX project” 或其它插件提供）；可配置为调用 latexmk、xelatex、biber 等。
+
+    适用场景：常用的日常构建、在编辑器内完成从源到 PDF 的常规生成。
+
+\noindent\textbf{3. 手动完整流程（xelatex → biber → xelatex ×2）}
+
+    使用方法（本模板使用 biblatex+biber，在终端或任务中显式运行）：
+    \begin{lstlisting}
+        xelatex main.tex
+        biber main
+        xelatex main.tex
+        xelatex main.tex    
+    \end{lstlisting}
+
+    适用场景：最终生成、提交、论文答辩或当自动化工具不能正确更新引用时的“保险”流程；调试引用/样式问题。
+
+
+\subsection{目录和参考文献的自动跟新}
+本模板中，目录和参考文献通过\LaTeX 的\texttt{toc}和\texttt{bib}命令实现自动更新。具体而言，目录通过\texttt{\textbackslash tableofcontents}命令生成，参考文献通过\texttt{\textbackslash printbibliography}命令生成。在撰写过程中，只需确保在相应位置调用这些命令，编译后即可自动更新目录和参考文献。
+
+常见问题包括文献未正确引用或新章节未出现在目录中，通常由编译不完整或未调用必要命令导致。如果遇到此类问题，建议尝试执行完整的编译流程（例如 xelatex → biber → xelatex ×2）。或者，在遇更新不同步或异常时，可先清除临时文件（如 .aux、.bbl、.bcf、.run.xml 等）或运行清理脚本后重新编译，以排除缓存干扰并确保输出一致。

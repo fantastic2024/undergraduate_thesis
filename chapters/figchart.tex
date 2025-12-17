@@ -1,0 +1,176 @@
+\section{图表}
+\subsection{插入图片}
+本小节的目标是向您展示在 $\text{\LaTeX}$ 环境下插入和管理图片的方法，特别是针对不同需求的场景，如多面板子图、并排布局以及对图片样式的精细控制。我们将重点介绍如何利用 graphicx 宏包，结合 figure 环境和 \verb|\includegraphics| 命令来实现基本的图片插入，并进一步探讨如何借助 subcaption、tikz 等高级工具，实现以下具体的 $\text{\LaTeX}$ 使用方法：基本单图插入与位置控制（如 \verb|\begin{figure}[h]|）。多子图面板的构建（如使用 \verb|\begin{subfigure}|），实现 (a), (b) 编号和单独引用。图片排版布局，包括并排、多行多列的灵活设置。通过掌握这些 $\text{\LaTeX}$ 技巧，您将能够更高效、专业地在您的文档中融入视觉内容，确保图文排版符合出版要求和学术规范。
+
+\subsubsection{基础图片插入}
+基础图片插入示例（\cref{fig:basic-image}）：
+\begin{figure}[h]
+    \centering  % 图片居中显示
+    % 图片宽度设为页面宽度的80%（可调为0.5\textwidth等）
+    \includegraphics[width=0.8\textwidth]{example-image}
+    \caption{基础图片示例（可修改标题文本）}  % 图片标题
+    \label{fig:basic-image}  % 引用标签（必须在caption之后）
+\end{figure}
+
+\clearpage
+\subsubsection{多子图（面板）插入方法(I)}
+多子图布局示例（\cref{fig:multi-panel}）：
+\begin{figure}[H]
+    %\setcounter{subfigure}{0}  % 重置子图计数器
+    \centering
+    
+    % 左子图
+    \fbox{\includegraphics[width=0.45\textwidth]{example-image-a}}
+    %\subcaption{左面板：样本A}
+    \label{fig:panel-a}
+    
+    \hspace{0.05\textwidth}
+    
+    % 右子图
+    \fbox{\includegraphics[width=0.45\textwidth]{example-image-b}}
+    %\subcaption{右面板：样本B}
+    \label{fig:panel-b}
+    
+    % 主图标题（强制只显示“图2”）
+    \caption{多子图组合示例 a) 数据A， b)数据B。}
+    \label{fig:multi-panel}
+\end{figure}
+
+\clearpage
+\subsubsection{多子图（面板）插入方法(II)}
+多子图布局示例（\cref{fig:multi-panel2}）：
+
+\begin{figure}[htb] % 控制位置：H= , t=top, b=bottom
+    \centering
+    % === 第一行布局 ===
+    \begin{subfigure}[t]{0.45\textwidth} % [t] 可以控制垂直对齐方式 (top, bottom, center)
+        \centering
+        \includegraphics[width=\textwidth]{example-image-a}
+        \caption{左面板：样本A的原始数据}
+        \label{fig:panel-a}
+    \end{subfigure}
+    \hfill % 插入最大水平空间，将两个子图推到两边
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{example-image-b}
+        \caption{右面板：样本B的处理结果}
+        \label{fig:panel-b}
+    \end{subfigure}
+
+    \vspace{1em} % 插入垂直间距，开始新的一行
+
+    % === 第二行布局 ===
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{example-image-c}
+        \caption{下左面板：附加数据C}
+        \label{fig:panel-c}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{example-image-c}
+        \caption{下右面板：附加数据D}
+        \label{fig:panel-d}
+    \end{subfigure}
+    
+    % === 主图标题和引用 ===
+    \caption{多子图组合示例：面板 (a) 和 (b) 位于第一行，面板 (c) 和 (d) 位于第二行。}
+    \label{fig:multi-panel2}
+\end{figure}
+
+% 引用测试
+\subsubsection{引用测试}
+\begin{itemize}
+    \item 基础图：\cref{fig:basic-image} → 应显示“fig 1”;
+    \item 多子图主图：\cref{fig:multi-panel} → 应显示“fig 2”;
+    \item 子图a：\cref{fig:panel-a} → 应显示“fig 2a”;
+    \item 子图b：\cref{fig:panel-b} → 应显示“fig 2b”;
+    \item 多子图主图：\cref{fig:multi-panel2} → 应显示“fig 3”
+\end{itemize}
+
+\clearpage
+\subsection{插入表格}
+表格是结构化展示数据的核心手段，其风格和排版质量直接影响着文档的专业度和可读性。在$\text{\LaTeX}$环境中，表格的构建不止是简单的数据堆砌，它涉及精细的控制和设计。本小节目标是向您介绍如何在$\text{\LaTeX}$中实现较高质量的表格排版与管理。我们将探讨表格排版的多维性，理解表格风格是如何受文献种类、出版要求、作者喜好，以及数据类型、维度和表达效果优化等多种因素共同决定的。我们将详细展示多种具体的$\text{\LaTeX}$使用方法，涵盖以下关键方面：
+\begin{itemize}
+    \item 尺寸与布局控制： 灵活运用 tabular、tabularx 或 tabu 等环境，实现表格的行列尺寸控制，包括定宽列和自动换行。
+    \item 内容与对齐： 控制单元格内数据的种类（如文本、数学公式）和对齐方式（左对齐 l、居中 c、右对齐 r），以及调整单元格内的段落换行风格。
+    \item 视觉风格： 掌握 表格划线和粗细风格的控制，特别是利用 booktabs 宏包创建简洁、专业的“三线表”风格。
+    \item 引用机制： 实现表格的一般引用（如 \cref{tab:vertical-lines}）和基于 cleveref 宏包的智能引用（如 \cref{tab:wrap,tab:list}），确保引用格式的准确性和专业性。
+\end{itemize}
+
+\subsubsection{影响表格风格的排版的因素}
+
+\subsubsection{基础表格}
+基础表格示例（\cref{tab:vertical-lines}）：
+\begin{table}[H]
+    \centering
+    \caption{三线表风格 + 垂直分割线}
+    \label{tab:vertical-lines}
+    
+    % 列格式：增加垂直线 | 
+    \begin{tabular}{|c|c|c|} 
+        \toprule % 顶部粗线
+        \multicolumn{1}{|c|}{序号} & 名称 & 数值 \\ % 使用 \multicolumn 修正 \toprule 与列线交叉问题
+        \midrule % 中间线（分割表头和数据）
+        1 & 样本A & 10.5 \\
+        2 & 样本B & 22.3 \\
+        3 & 样本C & 15.8 \\
+        \bottomrule % 底部粗线
+    \end{tabular}
+\end{table}
+
+\subsubsection{带文本换行的表格}
+文本换行与行高调整示例（\cref{tab:wrap}）：
+
+\begin{table}[H]
+    \centering
+    \caption{带自动换行和行高调整的表格}
+    \label{tab:wrap} 
+    \renewcommand{\arraystretch}{1.5}  % 行高放大1.5倍（放在 tabular 之前）
+    % 列格式：第一列居中，第二列固定宽并允许换行，第三列右对齐
+    \begin{tabular}{c p{3.5cm} r}
+        \toprule
+        类别 & 描述 & 数值 \\
+        \midrule
+         A & \parbox[c]{3.5cm}{ 包含多项指标：\\- 指标1\\- 指标2} & \parbox[c]{1cm}{\raggedleft \quad\\10\\31} \\
+         B & \parbox[c]{3.5cm}{ 单一指标，范围0--100} & \parbox[c]{1.0cm}{\raggedleft 85} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{含列表项的表格}
+
+表格内嵌套列表示例（表\ref{tab:list}）：
+\begin{table}[h]
+    \centering
+    \caption{包含列表项的表格（保持缩进对齐）}
+    \label{tab:list}
+    % 列格式：两列固定宽度，自动换行
+    \begin{tabular}{p{4cm} p{6cm}}
+        \toprule
+         项目 & 特征 \\
+        \midrule
+        方法1 & \begin{itemize}[leftmargin=*]  % leftmargin=* 保持与单元格对齐
+                \item 操作简单  
+                \item 耗时短  
+            \end{itemize} \\
+        方法2 &  \begin{itemize}[leftmargin=*]  
+                \item 精度高  
+                \item 需专业设备  
+            \end{itemize} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+\subsection{交叉引用图表}
+
+使用\verb|\ref{}|或\verb|\cref{}|（智能引用）交叉引用图表：
+\begin{itemize}
+    \item 基础引用：\cref{fig:basic-image}和\cref{tab:vertical-lines}展示了基础样式
+    \item 子图引用：\cref{fig:panel-a,fig:panel-b}为多子图示例
+    \item 混合引用：\cref{fig:multi-panel,tab:wrap,tab:list}展示了复杂格式
+\end{itemize}
+
+注意：编译时需运行至少两次以确保引用编号正确。

@@ -1,0 +1,162 @@
+\section{插入程序代码}
+
+插入程序代码需使用`listings`宏包，支持语法高亮、行号显示和交叉引用，配置方式与图片/表格保持一致（环境包裹+标签+标题）。
+
+
+\subsection{基础配置（Basic Configuration）}
+
+在文档前导区添加以下代码，统一设置所有编程语言的显示样式（可调参数已标注）：
+\begin{lstlisting}[language=TeX, caption=代码样式全局配置, label=lst:config]
+\usepackage{listings}       % 加载代码插入宏包
+\usepackage{xcolor}         % 支持颜色设置
+
+% 全局代码样式配置（所有语言通用）
+\lstset{
+    basicstyle=\ttfamily\small,  % 基础字体：等宽字体+小字号（可调：\large放大）
+    keywordstyle=\color{blue}\bfseries,  % 关键字：蓝色+加粗（可调：red改为红色）
+    commentstyle=\color{gray},   % 注释：灰色（可调：green改为绿色）
+    stringstyle=\color{red},     % 字符串：红色（可调：purple改为紫色）
+    numbers=left,                % 行号位置：左侧（可调：none取消行号）
+    numberstyle=\tiny\color{gray}, % 行号样式：小字号+灰色
+    frame=single,                % 边框样式：单框（可调：shadow添加阴影）
+    breaklines=true,             % 自动换行：开启（可调：false禁用）
+    captionpos=b,                % 标题位置：底部（可调：t改为顶部）
+    tabsize=4                    % 制表符宽度：4个空格（可调：2缩小）
+}
+\end{lstlisting}
+
+
+\subsection{各语言代码插入示例（Language-Specific Examples）}
+
+\subsubsection{LaTeX代码}
+插入LaTeX代码示例（\ref{lst:latex}）：
+\begin{lstlisting}[language=TeX, caption=LaTeX代码示例, label=lst:latex]
+% 文档类定义（article=文章, book=书籍）
+\documentclass{article}
+% 加载图片宏包（用于插入图片）
+\usepackage{graphicx}
+
+\begin{document}
+% 输出标题和文本
+\section{欢迎使用LaTeX}
+这是一段示例文本，展示\LaTeX{}的基本用法。
+
+% 插入图片（宽度为页面的50%）
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{example-image}
+    \caption{示例图片}
+\end{figure}
+\end{document}
+\end{lstlisting}
+
+
+\subsubsection{Matlab代码}
+插入Matlab代码示例（\cref{lst:matlab}）：
+\begin{lstlisting}[language=Matlab, caption=Matlab代码示例, label=lst:matlab]
+% 清除工作区变量和命令窗口
+clear; clc;
+
+% 定义变量（x从0到2π，步长0.1）
+x = 0:0.1:2*pi;
+% 计算正弦和余弦函数
+y1 = sin(x);  % 正弦曲线
+y2 = cos(x);  % 余弦曲线
+
+% 绘图设置
+figure('Name','三角函数图像');  % 窗口标题
+plot(x, y1, 'r-', 'LineWidth', 1.5);  % 正弦曲线：红色实线
+hold on;  % 保持当前图像
+plot(x, y2, 'b--', 'LineWidth', 1.5); % 余弦曲线：蓝色虚线
+xlabel('x');  % x轴标签
+ylabel('y');  % y轴标签
+legend('sin(x)', 'cos(x)');  % 图例
+title('正弦和余弦曲线');  % 图表标题
+grid on;  % 显示网格
+\end{lstlisting}
+
+
+\subsubsection{Python代码}
+插入Python代码示例（\cref{lst:python}）：
+\begin{lstlisting}[language=Python, caption=Python代码示例, label=lst:python]
+# 导入所需库
+import numpy as np                  # 数值计算库
+import matplotlib.pyplot as plt     # 绘图库
+
+# 生成数据（0到2π之间生成100个点）
+x = np.linspace(0, 2 * np.pi, 100)
+y_sin = np.sin(x)  # 计算正弦值
+y_cos = np.cos(x)  # 计算余弦值
+
+# 创建画布和子图
+plt.figure(figsize=(10, 4))  # 画布大小：10x4英寸
+
+# 绘制正弦曲线
+plt.subplot(1, 2, 1)  # 1行2列第1个子图
+plt.plot(x, y_sin, 'r-', linewidth=1.5)
+plt.title('正弦曲线')
+plt.xlabel('x')
+plt.ylabel('sin(x)')
+plt.grid(True)
+
+# 绘制余弦曲线
+plt.subplot(1, 2, 2)  # 1行2列第2个子图
+plt.plot(x, y_cos, 'b--', linewidth=1.5)
+plt.title('余弦曲线')
+plt.xlabel('x')
+plt.ylabel('cos(x)')
+plt.grid(True)
+
+plt.tight_layout()  # 自动调整布局
+plt.show()  # 显示图像
+\end{lstlisting}
+
+
+\subsubsection{C++代码}
+插入C++代码示例（\cref{lst:cplus}）：
+\begin{lstlisting}[language=C++, caption=C++代码示例, label=lst:cplus]
+// 包含输入输出流库
+#include <iostream>
+// 包含向量容器库
+#include <vector>
+// 使用标准命名空间
+using namespace std;
+
+// 函数声明：计算数组元素之和
+double calculateSum(const vector<double>& numbers) {
+    double sum = 0.0;
+    // 遍历向量元素并累加
+    for (double num : numbers) {
+        sum += num;
+    }
+    return sum;
+}
+
+// 主函数（程序入口）
+int main() {
+    // 定义并初始化向量
+    vector<double> data = {1.5, 2.5, 3.5, 4.5, 5.5};
+    
+    // 调用函数计算和
+    double total = calculateSum(data);
+    
+    // 输出结果
+    cout << "数组元素之和为：" << total << endl;
+    
+    // 程序正常结束
+    return 0;
+}
+\end{lstlisting}
+
+
+\subsection{代码的交叉引用（Cross-Referencing Code）}
+
+与图片和表格类似，代码块通过`label`标签实现交叉引用，推荐使用`cleveref`宏包的`\cref`命令自动识别类型：
+\begin{lstlisting}[language=TeX, caption=代码引用示例, label=lst:ref]
+% 引用示例
+如\cref{lst:python}所示，Python代码使用缩进来区分代码块；
+\cref{lst:matlab}则展示了Matlab的矩阵运算语法。
+\end{lstlisting}
+
+引用效果：  
+如\cref{lst:python}所示，Python代码使用缩进来区分代码块；\cref{lst:matlab}则展示了Matlab的矩阵运算语法。

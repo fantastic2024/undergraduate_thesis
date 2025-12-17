@@ -1,0 +1,75 @@
+\usepackage{comment}
+
+% Chinese support (ctex selects engine; works with XeLaTeX/LuaLaTeX)
+\usepackage[UTF8]{ctex}
+
+% Page layout and headers
+\usepackage[left=4cm, right=4cm, top=2.5cm, bottom=2.5cm]{geometry} % 正文宽≈16.5cm，30-40字/行
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{indentfirst}
+
+% Graphics & figures
+\usepackage{graphicx}    % includegraphics
+\usepackage{caption}     % caption customization
+\usepackage{subcaption}  % subfigure envs
+\usepackage{float}       % [H] position
+
+% Tables & lists
+\usepackage{booktabs}    % professional table rules
+\usepackage{array}       % column types p/m and >{...} modifiers
+\usepackage{enumitem}    % control itemize/enumerate spacing
+\usepackage{tabularx,ragged2e,array}
+
+% Math
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+
+% Hyperlinks & cross-references (hyperref last among general packages)
+\usepackage{hyperref}
+\usepackage{cleveref}    % intelligent references (after hyperref)
+\crefname{lstlisting}{代码}{代码}
+\Crefname{lstlisting}{代码}{代码}
+\crefname{figure}{图}{图}
+\Crefname{figure}{图}{图}
+\crefname{table}{表}{表}
+\Crefname{table}{表}{表}
+
+\usepackage{titlesec}   % 正文章节标题格式控制（已实现居中“第X章”）
+\usepackage{fontspec}
+\setmainfont{Times New Roman} % 英文用 Times New Roman（匹配原文）
+\usepackage{tikz}
+
+
+
+\usepackage[backend=biber, style=gb7714-2015]{biblatex}
+\addbibresource{sample_ref.bib} % 确保 ref.bib 存在且条目正确
+
+
+\usepackage{listings}   % 用于展示代码片段
+\usepackage{xcolor}     % 用于颜色定义
+\definecolor{commentgreen}{HTML}{6A9955}
+
+
+\lstset{
+ %  language=[LaTeX]TEX,          % 设置语言为 TeX
+    basicstyle=\ttfamily\small,  % 设置基本字体
+    keywordstyle=\color{blue}\bfseries, % 关键字样式
+    stringstyle=\color{orange},  % 字符串样式
+    commentstyle=\color{gray},   % 注释样式
+    showstringspaces=false,      % 不显示字符串中的空格
+    numbers=left,                % 在左侧显示行号
+    numberstyle=\tiny\color{gray}, % 行号样式
+    frame=single,                % 添加边框
+    frameround=tttt,             % 边角圆角
+    breaklines=true,             % 自动换行
+    columns=fullflexible         % 允许宽度更灵活
+}
+
+\usepackage{etoc}
+
+
+\input{fonts_formats}
+
+
