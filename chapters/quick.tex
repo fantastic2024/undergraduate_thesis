@@ -3,7 +3,7 @@
 本模板使用分文件管理形式进行文档编辑和维护，其中主要文件包括：
 正文文件：主文件，分章节文件夹chapters下的各章节文件；
 格式文件以及封面文件：\verb|style/fonts_formats.tex，style/thefrontpage.tex|
-参考文献文件：sample_ref.bib
+参考文献文件：\verb|sample_ref.bib|
 图片文件：logo.png, fig1.png, fig2.png
 其中，正文文件和参考文献文件可编辑，图片文件可按需上传或更新。而格式版面控制用的相关文件非必要不修改。
 
@@ -17,7 +17,7 @@
 \noindent 1. 在 macOS (或者Windows) 上推荐安装 VS CODE。安装并启动 VS Code，随后在扩展中安装 LaTeX Workshop插件。
 
 \noindent 2. 在 VS Code 中配置构建工具与 recipe：打开 Settings (JSON)，添加或调整如下关键配置以启用 XeLaTeX + biber 的构建序列（示例）：
-\begin{lstlisting}[language=json]
+\begin{lstlisting}
 "latex-workshop.latex.tools": [
   {"name":"xelatex","command":"xelatex","args":["-interaction=nonstopmode","-synctex=1","%DOC%"]},
   {"name":"biber","command":"biber","args":["%DOCFILE%"]},
@@ -166,7 +166,7 @@ xelatex main.tex
 
 \noindent 3. 正式写作与调试建议（便于长期维护）  
 
-    - 文件命名规范：章节文件使用小写英文或数字前缀（如 01_introduction.tex）便于排序。  
+    - 文件命名规范：章节文件使用小写英文或数字前缀（如 \verb|01_introduction.tex|）便于排序。  
 
     - 模块化写作：每个章节独立调试，确认无编译错误后再合并到主文件。  
 
@@ -219,7 +219,7 @@ xelatex main.tex
 \end{itemize}
 
 \subsection{分文件管理和终稿调试编译}
-本模板建议使用分文件管理策略进行章节的撰写和维护。具体而言，可以将每个章节单独放在一个.tex文件中，并在主文件中通过\input命令引入。这样可以提高文档的可维护性和可读性。同时，建议在本地环境中进行充分的独立的调试和编译，确保每个章节的内容和格式符合要求，避免在最终汇总提交时出现问题而无从下手进行订正。
+本模板建议使用分文件管理策略进行章节的撰写和维护。具体而言，可以将每个章节单独放在一个.tex文件中，并在主文件中通过\verb|\input|命令引入。这样可以提高文档的可维护性和可读性。同时，建议在本地环境中进行充分的独立的调试和编译，确保每个章节的内容和格式符合要求，避免在最终汇总提交时出现问题而无从下手进行订正。
 
 分文件进行章节撰写时候，可以根据需要临时添加必要的package使用，例如在某个章节中需要使用特定的图形或表格功能，可以在该章节的开头引入相应的package。这样可以快速通过实时测试反馈获得最优排版效果。在完成所有章节的撰写后，先将package使用申明汇总移入主文件头部，再通过选择性注释将各个章节文件整合到主文件中逐一进行最终编译和调试，观察输出效果并进行调整。
 
