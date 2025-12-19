@@ -9,79 +9,8 @@
 %- The Template is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and noninfringement. In no event shall the authors or copyright holders be liable for any claim, damages or other liability, whether in an action of contract, tort or otherwise, arising from, out of or in connection with the Template or the use or other dealings in the Template.
 
 \documentclass[twoside, 10pt]{article}
-\usepackage{comment}
+\input{style/header.tex}
 
-% Chinese support (ctex selects engine; works with XeLaTeX/LuaLaTeX)
-\usepackage[UTF8]{ctex}
-
-% Page layout and headers
-\usepackage[left=4cm, right=4cm, top=2.5cm, bottom=2.5cm]{geometry} % 正文宽≈16.5cm，30-40字/行
-\usepackage{fancyhdr}
-\usepackage{tocloft}
-\usepackage{indentfirst}
-
-% Graphics & figures
-\usepackage{graphicx}    % includegraphics
-\usepackage{caption}     % caption customization
-\usepackage{subcaption}  % subfigure envs
-\usepackage{float}       % [H] position
-
-% Tables & lists
-\usepackage{booktabs}    % professional table rules
-\usepackage{array}       % column types p/m and >{...} modifiers
-\usepackage{enumitem}    % control itemize/enumerate spacing
-\usepackage{tabularx,ragged2e,array}
-
-% Math
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{amsfonts}
-
-% Hyperlinks & cross-references (hyperref last among general packages)
-\usepackage{hyperref}
-\usepackage{cleveref}    % intelligent references (after hyperref)
-\crefname{lstlisting}{代码}{代码}
-\Crefname{lstlisting}{代码}{代码}
-\crefname{figure}{图}{图}
-\Crefname{figure}{图}{图}
-\crefname{table}{表}{表}
-\Crefname{table}{表}{表}
-
-\usepackage{titlesec}   % 正文章节标题格式控制（已实现居中“第X章”）
-\usepackage{fontspec}
-\setmainfont{Times New Roman} % 英文用 Times New Roman（匹配原文）
-\usepackage{tikz}
-
-
-
-\usepackage[backend=biber, style=gb7714-2015]{biblatex}
-\addbibresource{sample_ref.bib} % 确保 ref.bib 存在且条目正确
-
-
-\usepackage{listings}   % 用于展示代码片段
-\usepackage{xcolor}     % 用于颜色定义
-\definecolor{commentgreen}{HTML}{6A9955}
-
-
-\lstset{
- %  language=[LaTeX]TEX,          % 设置语言为 TeX
-    basicstyle=\ttfamily\small,  % 设置基本字体
-    keywordstyle=\color{blue}\bfseries, % 关键字样式
-    stringstyle=\color{orange},  % 字符串样式
-    commentstyle=\color{gray},   % 注释样式
-    showstringspaces=false,      % 不显示字符串中的空格
-    numbers=left,                % 在左侧显示行号
-    numberstyle=\tiny\color{gray}, % 行号样式
-    frame=single,                % 添加边框
-    frameround=tttt,             % 边角圆角
-    breaklines=true,             % 自动换行
-    columns=fullflexible         % 允许宽度更灵活
-}
-
-\usepackage{etoc}
-
-
-\input{style/fonts_formats.tex}
 
 % 封面信息
 \def\logopath{logo.png}
@@ -98,10 +27,11 @@
 \def\gradmonth{5}
 
 
-
+% 文档主题
 \begin{document}
-\input{style/thefrontpage.tex}
+\input{style/thefrontpage.tex} % 封面
 
+% 承诺书， 需要填写具体日期
 \setcounter{page}{1}
 \renewcommand{\thepage}{\roman{page}}
 \section*{承诺书}
@@ -139,7 +69,7 @@ Gravitational wave detection is a 21st-century physics breakthrough. LIGO first 
 
 
 
-%%%%%%%%%%%%%%%%%%% TOC %%%%%%%%%%%%%%%%%
+% 目录
 \clearpage
 % 手动添加居中的“目录”标题
 \begin{center}
@@ -161,12 +91,13 @@ Gravitational wave detection is a 21st-century physics breakthrough. LIGO first 
 \setcounter{page}{1}
 
 
-%%%%%%% 以下是正文 %%%%%%%%
-\vspace*{0.5cm} % 额外添加前序内容与章节标题的间距，叠加生效
-\section{引言}
-\subsection{引力波的基本概念}
+%  论文正文 
+\vspace*{0.5cm} % 
+\section{引言} % 第一章标题，直接编辑的范例；建议通过分文件方式进行编辑，可参考其余章节插入方式。
+\subsection{引力波的基本概念} % 第一节标题
 引力波是广义相对论框架下时空曲率的周期性波动，本质是时空本身的“涟漪”。它由大质量天体（如黑洞、中子星）的剧烈运动（如合并、碰撞）激发，以光速在宇宙中传播，会使途经的物体产生极其微弱的拉伸与压缩效应——这种效应的位移尺度通常在皮米级（$10^{-12}$米），是引力波探测的核心信号来源\cite{maggiore2008gravitational}
 
+% 插入图片
 \begin{figure}[h!]
     \centering
     \includegraphics[width=\linewidth]{figures/logo.png}  % 替换为实际图片路径
@@ -175,7 +106,7 @@ Gravitational wave detection is a 21st-century physics breakthrough. LIGO first 
 \end{figure}
 
 % 1.2 引力波概念的提出
-\subsection{引力波概念的提出}
+\subsection{引力波概念的提出} 
 1916年，爱因斯坦在广义相对论的后续研究中首次预言了引力波的存在：他通过场方程推导得出，加速运动的大质量物体将向外辐射引力能量，表现为时空的波动，并在《普鲁士科学院会刊》（物理数学卷）发表第一篇相关论文\cite{einstein1916gravitational}。1918年，他在同一期刊进一步探讨引力波的传播特性与能量辐射机制，明确其横波偏振特性\cite{einstein1918gravitationswellen}。此后数十年，理论物理学家（如费曼、邦迪）逐步完善引力波理论，为后续探测提供理论依据\cite{bondi1962gravitational}。
 
 % 1.3 引力波探测的历史努力与核心挑战
@@ -194,6 +125,9 @@ Gravitational wave detection is a 21st-century physics breakthrough. LIGO first 
 \subsection{本文章节分布}
 本文共分为6章：第二章阐述激光干涉仪探测引力波的基本原理（含干涉条纹形成机制与信号转化逻辑）；第三章详解干涉仪的整体设计（光学系统、机械结构）与核心部件（镜面、激光源）制造工艺；第四章分析干涉仪的关键性能参数（灵敏度、噪声水平）及调控技术（反馈控制算法、噪声抑制策略）；第五章以GW150914事件为例，结合LIGO公开数据（来自LIGO Data Grid）复现信号提取过程，验证干涉仪的探测效能\cite{ligo2019datagrid}；第六章总结研究成果，并展望空间干涉仪（如LISA）的技术发展方向，LISA通过五百万千米臂长设计可突破地面噪声限制，实现0.1mHz-1Hz低频引力波探测\cite{amaro2017laser}。
 
+%%%%%%%%%%%% 本章结束 %%%%%%%%%%%%%%
+
+%%%%%%%%%%%% 以下为论文模板使用教程，各章节按文件进行编辑和插入 %%%%%%%%%%%%%%
 
 \cleardoublepage % 强制换到下一页奇数页
 \vspace*{0.5cm} % 额外添加前序内容与章节标题的间距，叠加生效
@@ -220,21 +154,17 @@ Gravitational wave detection is a 21st-century physics breakthrough. LIGO first 
 \section{test chapter}
 \input{hello.tex}
 
+%%%%%%%%%%%% 教程结束 %%%%%%%%%%%%%%
+
 
 
 \cleardoublepage % 强制换到下一页奇数页
-%\printbibliography[title=参考文献]
-%\tocentrydots{参考文献}{1em}{\thepage}{32.2em}
-
-\addcontentsline{toc}{section}{参考文献}
+\addcontentsline{toc}{section}{参考文献} % 插入参考文献
 \printbibliography[title=参考文献]
 
 \cleardoublepage % 强制换到下一页奇数页
-%\section*{致\quad 谢}
-%\tocentrydots{致\quad 谢}{1em}{\thepage}{32.2em}
-\addcontentsline{toc}{section}{致\quad 谢}
+\addcontentsline{toc}{section}{致\quad 谢} % 插入致谢
 \section*{致\quad 谢}
-%\printbibliography[title=致\quad 谢]
-(中文占位符)
+(中文占位符) % 此处填写致谢内容，替换占位符。
 
-\end{document}
+\end{document} % 文档结束
